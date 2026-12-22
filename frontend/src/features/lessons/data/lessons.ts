@@ -13,6 +13,7 @@ export const lessons: Lesson[] = [
       '理解把一个整体平均分成若干份',
       '用图形表示简单分数',
     ],
+    explanationTitle: '分数表示什么？',
     explanation:
       '把一个整体平均分成几份，分母就是几；取其中的几份，分子就是几。',
     visualization: {
@@ -32,12 +33,23 @@ export const lessons: Lesson[] = [
       '用速度和乘相遇时间求环形路全长',
       '通过图形观察两人相遇的位置',
     ],
+    problem:
+      '母女二人在一条环形路上散步，她们同时从同一地点出发，相背而行，14分钟后相遇。已知母亲每分钟走63米，女儿每分钟走49米。求这条环形路的长度？',
+    explanationTitle: '怎样求环形路的长度？',
     explanation:
       '母女从同一地点相背而行，第一次相遇时，母亲和女儿走过的路程合起来正好是环形路一周。每分钟两人一共走 63 + 49 = 112 米，14 分钟共走 112 × 14 = 1568 米，所以环形路长 1568 米。',
     visualization: {
       id: 'circular-path-meeting-visual',
       type: 'circular-meeting',
-      parameters: {},
+      parameters: {
+        firstName: '母亲',
+        firstMarker: '妈',
+        firstSpeed: 63,
+        secondName: '女儿',
+        secondMarker: '女',
+        secondSpeed: 49,
+        meetingMinutes: 14,
+      },
     },
   },
   {
@@ -51,12 +63,15 @@ export const lessons: Lesson[] = [
       '用路程差和速度差求相遇时间',
       '根据两车行驶的总路程求两城距离',
     ],
+    problem:
+      '甲和乙两辆汽车同时从东、西两城相向开出。甲车每小时行驶56 km，乙车每小时行驶48 km。两车在离中点16 km处相遇。请问东西两城相距多少千米？',
+    explanationTitle: '东西两城相距多少千米？',
     explanation:
       '相遇点离中点16千米，说明甲车比乙车多行驶了16 × 2 = 32千米。两车速度相差56 − 48 = 8千米/小时，所以相遇时间是32 ÷ 8 = 4小时。两车每小时共行驶56 + 48 = 104千米，4小时共行驶104 × 4 = 416千米，因此东西两城相距416千米。',
     visualization: {
       id: 'two-cities-meeting-visual',
       type: 'two-cities-meeting',
-      parameters: {},
+      parameters: { jiaSpeed: 56, yiSpeed: 48, midpointOffset: 16 },
     },
   },
 ]

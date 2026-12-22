@@ -526,6 +526,124 @@ p {
 .objective-row strong {
   color: var(--ink);
 }
+.segment-lesson {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 20px;
+}
+.segment-figure {
+  min-width: 0;
+  padding: 22px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.segment-figure-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.segment-figure-heading h3 {
+  margin: 5px 0 0;
+  font-size: 19px;
+}
+.segment-total {
+  padding: 6px 10px;
+  color: #176a5e;
+  background: #eaf5ee;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.segment-stage {
+  margin-top: 16px;
+  padding: 12px;
+  text-align: center;
+  background: #f6faf6;
+  border-radius: 8px;
+}
+.segment-diagram {
+  display: block;
+  width: min(100%, 380px);
+  margin: auto;
+}
+.segment-stroke {
+  stroke: #8ca99a;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.segment-highlight {
+  stroke: #e47759;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.segment-point {
+  fill: #398771;
+  stroke: white;
+  stroke-width: 1.5;
+}
+.segment-point.is-endpoint {
+  fill: #e47759;
+}
+.segment-point-label {
+  fill: #334e43;
+  font-size: 14px;
+  font-weight: 700;
+}
+.segment-progress {
+  min-height: 34px;
+  color: #647d72;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.segment-progress strong {
+  color: #b75f43;
+}
+.segment-controls {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 0;
+}
+.segment-controls button {
+  color: #398771;
+}
+.segment-reasoning h4 {
+  margin: 10px 0 8px;
+  font-size: 15px;
+}
+.segment-reasoning p {
+  color: #647d72;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.segment-reasoning ul {
+  padding: 0;
+  margin: 12px 0;
+  list-style: none;
+}
+.segment-reasoning li {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #edf1ed;
+  color: #647d72;
+  font-size: 12px;
+}
+.segment-reasoning li strong {
+  color: #334e43;
+}
+.segment-reasoning .segment-sum {
+  color: #176a5e;
+  font-weight: 700;
+}
+.segment-counted {
+  overflow-wrap: anywhere;
+}
 .circular-meeting {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;

@@ -4,6 +4,21 @@ import { describe, expect, it } from 'vitest'
 import { App } from '@/app/App'
 
 describe('student navigation', () => {
+  it('opens the fourth-grade geometry lesson and returns to geometry', async () => {
+    window.history.pushState({}, '', '/grades/4/subjects?subject=geometry')
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('link', { name: /数一数图形中的线段/ }))
+    expect(await screen.findByRole('heading', { name: '数一数图形中的线段' })).toBeInTheDocument()
+    expect(screen.getByText('图形与几何 · 四年级')).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: '题目内容' })).toHaveTextContent('五角星')
+    expect(screen.getByRole('region', { name: '三角形线段计数' })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: '五角星线段计数' })).toBeInTheDocument()
+    await user.click(screen.getByRole('link', { name: /返回课程/ }))
+    expect(window.location.search).toBe('?subject=geometry')
+    expect(screen.getByRole('link', { name: /数一数图形中的线段/ })).toBeInTheDocument()
+  })
+
   it('opens dashboard, grade, subject and lesson pages', async () => {
     window.history.pushState({}, '', '/')
     const user = userEvent.setup()

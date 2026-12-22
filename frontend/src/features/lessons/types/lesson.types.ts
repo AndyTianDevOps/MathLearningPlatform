@@ -16,10 +16,26 @@ export interface TwoCitiesMeetingParameters {
   midpointOffset: number
 }
 
+export interface SegmentPoint {
+  id: string
+  x: number
+  y: number
+  labelX: number
+  labelY: number
+}
+
+export interface SegmentFigure {
+  id: string
+  title: string
+  points: SegmentPoint[]
+  strokes: { label: string; points: string[] }[]
+}
+
 type LessonVisualization =
   | { id: string; type: 'fraction'; parameters: FractionParameters }
   | { id: string; type: 'circular-meeting'; parameters: CircularMeetingParameters }
   | { id: string; type: 'two-cities-meeting'; parameters: TwoCitiesMeetingParameters }
+  | { id: string; type: 'segment-counting'; parameters: { figures: SegmentFigure[] } }
 
 export interface Lesson {
   id: string

@@ -42,3 +42,8 @@ visualizationRegistry.register({
   displayName: '两城之间的相遇问题',
   supportedRenderer: 'svg',
 })
+visualizationRegistry.register({
+  type: 'segment-counting',
+  displayName: '数一数图形中的线段',
+  supportedRenderer: 'svg',
+})

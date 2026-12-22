@@ -3,6 +3,7 @@ import type { FractionParameters } from '@/engines/math-logic/fractions/fraction
 import { FractionLesson } from '@/features/fractions/components/FractionLesson'
 import { CircularMeetingLesson } from './CircularMeetingLesson'
 import { TwoCitiesMeetingLesson } from './TwoCitiesMeetingLesson'
+import { SegmentCountingLesson } from './SegmentCountingLesson'
 import { visualizationRegistry } from '@/engines/visualization/core/VisualizationRegistry'
 
 function isFractionParameters(value: unknown): value is FractionParameters {
@@ -29,6 +30,8 @@ function renderVisualization(visualization: Lesson['visualization']) {
       return <CircularMeetingLesson key={visualization.id} parameters={visualization.parameters} />
     case 'two-cities-meeting':
       return <TwoCitiesMeetingLesson key={visualization.id} parameters={visualization.parameters} />
+    case 'segment-counting':
+      return <SegmentCountingLesson key={visualization.id} parameters={visualization.parameters} />
     default:
       return <p role="alert">暂不支持这种可视化。</p>
   }

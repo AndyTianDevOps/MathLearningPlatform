@@ -26,7 +26,7 @@ export function LessonPage() {
       <Breadcrumbs current={lesson.title} />
       <LessonHeader lesson={lesson} />
       <LessonContent lesson={lesson} />
-      <LessonNavigation />
+      <LessonNavigation grade={lesson.grade} subject={lesson.subject} />
     </PageContainer>
   )
 }

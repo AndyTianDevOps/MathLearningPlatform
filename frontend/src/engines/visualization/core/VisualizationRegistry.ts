@@ -32,3 +32,13 @@ visualizationRegistry.register({
   displayName: '认识分数',
   supportedRenderer: 'svg',
 })
+visualizationRegistry.register({
+  type: 'circular-meeting',
+  displayName: '环形路上的相遇问题',
+  supportedRenderer: 'svg',
+})
+visualizationRegistry.register({
+  type: 'two-cities-meeting',
+  displayName: '两城之间的相遇问题',
+  supportedRenderer: 'svg',
+})

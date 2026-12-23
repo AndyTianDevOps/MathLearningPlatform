@@ -31,11 +31,28 @@ export interface SegmentFigure {
   strokes: { label: string; points: string[] }[]
 }
 
+export interface DeductionParameters {
+  people: string[]
+  activities: string[]
+  clues: string[]
+  steps: {
+    title: string
+    explanation: string
+    ageOrder?: string
+    marks: {
+      person: string
+      activity: string
+      status: 'excluded' | 'confirmed'
+    }[]
+  }[]
+}
+
 type LessonVisualization =
   | { id: string; type: 'fraction'; parameters: FractionParameters }
   | { id: string; type: 'circular-meeting'; parameters: CircularMeetingParameters }
   | { id: string; type: 'two-cities-meeting'; parameters: TwoCitiesMeetingParameters }
   | { id: string; type: 'segment-counting'; parameters: { figures: SegmentFigure[] } }
+  | { id: string; type: 'deduction-grid'; parameters: DeductionParameters }
 
 export interface Lesson {
   id: string

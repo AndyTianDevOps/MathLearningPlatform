@@ -47,3 +47,8 @@ visualizationRegistry.register({
   displayName: '数一数图形中的线段',
   supportedRenderer: 'svg',
 })
+visualizationRegistry.register({
+  type: 'deduction-grid',
+  displayName: '逻辑推理排除表',
+  supportedRenderer: 'svg',
+})

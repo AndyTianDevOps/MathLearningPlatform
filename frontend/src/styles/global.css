@@ -526,6 +526,214 @@ p {
 .objective-row strong {
   color: var(--ink);
 }
+.deduction-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.deduction-main {
+  min-width: 0;
+  padding: 24px 28px;
+}
+.deduction-main .workspace-heading h2 {
+  margin: 5px 0 0;
+  font-size: 19px;
+}
+.deduction-intro {
+  color: #647d72;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.deduction-table-wrap {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+.deduction-table {
+  width: 100%;
+  min-width: 300px;
+  border-collapse: separate;
+  border-spacing: 5px;
+  text-align: center;
+  table-layout: fixed;
+}
+.deduction-table th {
+  padding: 10px 4px;
+  color: #436b5d;
+  background: #eaf5ee;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.deduction-table td {
+  height: 72px;
+  background: #f7faf7;
+  border: 1px solid #e8f0e9;
+  border-radius: 6px;
+}
+.deduction-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+}
+.deduction-mark.confirmed {
+  color: #167662;
+  background: #d7eee3;
+}
+.deduction-mark.excluded {
+  color: #ba6655;
+  background: #fae7e1;
+}
+.deduction-mark.unknown {
+  color: #9daea3;
+  background: #edf2ee;
+}
+.deduction-cell-label {
+  display: block;
+  margin-top: 3px;
+  color: #71877b;
+  font-size: 11px;
+}
+.deduction-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 12px 0 18px;
+  color: #71877b;
+  font-size: 11px;
+}
+.deduction-legend .deduction-mark {
+  width: 20px;
+  height: 20px;
+  font-size: 13px;
+}
+.deduction-current {
+  min-height: 130px;
+  padding: 17px;
+  background: #f5faf6;
+  border-left: 3px solid #70aa8e;
+  border-radius: 6px;
+}
+.deduction-current > span,
+.deduction-age span,
+.deduction-answer > span {
+  color: #718d7e;
+  font-size: 11px;
+}
+.deduction-current h3 {
+  margin: 6px 0;
+  color: #334e43;
+  font-size: 16px;
+}
+.deduction-current p {
+  margin: 0;
+  color: #647d72;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.deduction-age {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 9px 12px;
+  background: #e6f2e9;
+  border-radius: 6px;
+}
+.deduction-age strong {
+  color: #176a5e;
+  font-size: 14px;
+}
+.deduction-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.deduction-sidebar {
+  padding: 28px 22px;
+  border-left: 1px solid var(--line);
+}
+.deduction-sidebar h3 {
+  margin: 26px 0 12px;
+  font-size: 15px;
+}
+.deduction-clues {
+  padding-left: 20px;
+  color: #526b5e;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.deduction-clues li {
+  padding: 4px 0;
+}
+.deduction-steps {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+.deduction-steps li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px;
+  color: #72877b;
+  background: #f6f8f6;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.deduction-steps li.is-complete {
+  color: #236d5c;
+  background: #eaf5ee;
+}
+.deduction-steps li[aria-current='step'] {
+  outline: 2px solid #87bba2;
+}
+.deduction-steps li span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 22px;
+  height: 22px;
+  background: white;
+  border-radius: 50%;
+  font-weight: 700;
+}
+.deduction-answer {
+  display: grid;
+  gap: 7px;
+  margin-top: 18px;
+  padding: 15px;
+  background: #eaf5ee;
+  border-radius: 7px;
+}
+.deduction-answer strong {
+  color: #176a5e;
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  .deduction-workspace {
+    grid-template-columns: 1fr;
+  }
+  .deduction-main {
+    padding: 20px 16px;
+  }
+  .deduction-sidebar {
+    padding: 22px 18px;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}
 .segment-lesson {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));

@@ -100,5 +100,20 @@ describe('student navigation', () => {
     expect(
       screen.getByRole('link', { name: /两城之间的相遇问题/ }),
     ).toBeInTheDocument()
+    await user.click(screen.getByRole('link', { name: /到站折返后的相遇问题/ }))
+    expect(
+      await screen.findByRole('heading', { name: '到站折返后的相遇问题' }),
+    ).toBeInTheDocument()
+    expect(screen.getByText('数与代数 · 四年级')).toBeInTheDocument()
+    expect(screen.getByRole('complementary', { name: '解题思路' })).toHaveTextContent(
+      /甲的速度是\s*8\s*千米\/小时/,
+    )
+    expect(screen.getByText('72 − 48 = 24 千米')).toBeInTheDocument()
+    expect(screen.getByText('24 ÷ 4 = 6 小时')).toBeInTheDocument()
+    expect(screen.getByText('48 ÷ 6 = 8 千米/小时')).toBeInTheDocument()
+    await user.click(screen.getByRole('link', { name: /返回课程/ }))
+    expect(
+      screen.getByRole('link', { name: /到站折返后的相遇问题/ }),
+    ).toBeInTheDocument()
   })
 })

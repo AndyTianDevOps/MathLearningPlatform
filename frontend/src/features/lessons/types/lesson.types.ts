@@ -16,6 +16,12 @@ export interface TwoCitiesMeetingParameters {
   midpointOffset: number
 }
 
+export interface ReturnMeetingParameters {
+  cityDistance: number
+  returnDistance: number
+  speedDifference: number
+}
+
 export interface SegmentPoint {
   id: string
   x: number
@@ -51,6 +57,7 @@ type LessonVisualization =
   | { id: string; type: 'fraction'; parameters: FractionParameters }
   | { id: string; type: 'circular-meeting'; parameters: CircularMeetingParameters }
   | { id: string; type: 'two-cities-meeting'; parameters: TwoCitiesMeetingParameters }
+  | { id: string; type: 'return-meeting'; parameters: ReturnMeetingParameters }
   | { id: string; type: 'segment-counting'; parameters: { figures: SegmentFigure[] } }
   | { id: string; type: 'deduction-grid'; parameters: DeductionParameters }
 

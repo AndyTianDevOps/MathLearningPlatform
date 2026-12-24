@@ -43,6 +43,11 @@ visualizationRegistry.register({
   supportedRenderer: 'svg',
 })
 visualizationRegistry.register({
+  type: 'return-meeting',
+  displayName: '到站折返后的相遇问题',
+  supportedRenderer: 'svg',
+})
+visualizationRegistry.register({
   type: 'segment-counting',
   displayName: '数一数图形中的线段',
   supportedRenderer: 'svg',

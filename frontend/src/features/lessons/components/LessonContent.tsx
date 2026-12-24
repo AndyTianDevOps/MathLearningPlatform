@@ -3,6 +3,7 @@ import type { FractionParameters } from '@/engines/math-logic/fractions/fraction
 import { FractionLesson } from '@/features/fractions/components/FractionLesson'
 import { CircularMeetingLesson } from './CircularMeetingLesson'
 import { TwoCitiesMeetingLesson } from './TwoCitiesMeetingLesson'
+import { ReturnMeetingLesson } from './ReturnMeetingLesson'
 import { SegmentCountingLesson } from './SegmentCountingLesson'
 import { DeductionGridLesson } from './DeductionGridLesson'
 import { visualizationRegistry } from '@/engines/visualization/core/VisualizationRegistry'
@@ -31,6 +32,8 @@ function renderVisualization(visualization: Lesson['visualization']) {
       return <CircularMeetingLesson key={visualization.id} parameters={visualization.parameters} />
     case 'two-cities-meeting':
       return <TwoCitiesMeetingLesson key={visualization.id} parameters={visualization.parameters} />
+    case 'return-meeting':
+      return <ReturnMeetingLesson key={visualization.id} parameters={visualization.parameters} />
     case 'segment-counting':
       return <SegmentCountingLesson key={visualization.id} parameters={visualization.parameters} />
     case 'deduction-grid':

@@ -48,6 +48,11 @@ visualizationRegistry.register({
   supportedRenderer: 'svg',
 })
 visualizationRegistry.register({
+  type: 'quiz-scores',
+  displayName: '竞赛成绩与错题数',
+  supportedRenderer: 'svg',
+})
+visualizationRegistry.register({
   type: 'segment-counting',
   displayName: '数一数图形中的线段',
   supportedRenderer: 'svg',

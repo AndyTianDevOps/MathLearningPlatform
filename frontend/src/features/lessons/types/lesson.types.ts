@@ -22,6 +22,13 @@ export interface ReturnMeetingParameters {
   speedDifference: number
 }
 
+export interface QuizScoresParameters {
+  totalQuestions: number
+  correctPoints: number
+  wrongPenalty: number
+  students: { name: string; score: number }[]
+}
+
 export interface SegmentPoint {
   id: string
   x: number
@@ -58,6 +65,7 @@ type LessonVisualization =
   | { id: string; type: 'circular-meeting'; parameters: CircularMeetingParameters }
   | { id: string; type: 'two-cities-meeting'; parameters: TwoCitiesMeetingParameters }
   | { id: string; type: 'return-meeting'; parameters: ReturnMeetingParameters }
+  | { id: string; type: 'quiz-scores'; parameters: QuizScoresParameters }
   | { id: string; type: 'segment-counting'; parameters: { figures: SegmentFigure[] } }
   | { id: string; type: 'deduction-grid'; parameters: DeductionParameters }
 

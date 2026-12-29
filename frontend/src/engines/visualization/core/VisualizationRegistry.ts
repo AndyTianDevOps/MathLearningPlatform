@@ -63,6 +63,11 @@ visualizationRegistry.register({
   supportedRenderer: 'svg',
 })
 visualizationRegistry.register({
+  type: 'rectangle-perimeter',
+  displayName: '长方形面积增加与周长',
+  supportedRenderer: 'svg',
+})
+visualizationRegistry.register({
   type: 'segment-counting',
   displayName: '数一数图形中的线段',
   supportedRenderer: 'svg',

@@ -7,6 +7,7 @@ import { ReturnMeetingLesson } from './ReturnMeetingLesson'
 import { QuizScoresLesson } from './QuizScoresLesson'
 import { TicketPricingLesson } from './TicketPricingLesson'
 import { AngleSumLesson } from './AngleSumLesson'
+import { RectanglePerimeterLesson } from './RectanglePerimeterLesson'
 import { SegmentCountingLesson } from './SegmentCountingLesson'
 import { DeductionGridLesson } from './DeductionGridLesson'
 import { visualizationRegistry } from '@/engines/visualization/core/VisualizationRegistry'
@@ -43,6 +44,8 @@ function renderVisualization(visualization: Lesson['visualization']) {
       return <TicketPricingLesson key={visualization.id} parameters={visualization.parameters} />
     case 'angle-sum-puzzle':
       return <AngleSumLesson key={visualization.id} />
+    case 'rectangle-perimeter':
+      return <RectanglePerimeterLesson key={visualization.id} />
     case 'segment-counting':
       return <SegmentCountingLesson key={visualization.id} parameters={visualization.parameters} />
     case 'deduction-grid':

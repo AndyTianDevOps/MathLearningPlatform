@@ -33,6 +33,20 @@ describe('student navigation', () => {
     expect(screen.getByRole('link', { name: /三个人的运动项目/ })).toBeInTheDocument()
   })
 
+  it('lists the botanical garden ticket lesson under practice and returns there', async () => {
+    window.history.pushState({}, '', '/grades/4/subjects?subject=numbers')
+    const user = userEvent.setup()
+    render(<App />)
+    expect(screen.queryByRole('link', { name: /植物园门票怎么买最省钱/ })).not.toBeInTheDocument()
+    await user.click(screen.getByRole('link', { name: /综合与实践/ }))
+    await user.click(screen.getByRole('link', { name: /植物园门票怎么买最省钱/ }))
+    expect(await screen.findByRole('heading', { name: '植物园门票怎么买最省钱' })).toBeInTheDocument()
+    expect(screen.getByText('综合与实践 · 四年级')).toBeInTheDocument()
+    await user.click(screen.getByRole('link', { name: /返回课程/ }))
+    expect(window.location.search).toBe('?subject=practice')
+    expect(screen.getByRole('link', { name: /植物园门票怎么买最省钱/ })).toBeInTheDocument()
+  })
+
   it('opens the fourth-grade geometry lesson and returns to geometry', async () => {
     window.history.pushState({}, '', '/grades/4/subjects?subject=geometry')
     const user = userEvent.setup()
@@ -54,6 +68,20 @@ describe('student navigation', () => {
     await user.click(screen.getByRole('link', { name: /返回课程/ }))
     expect(window.location.search).toBe('?subject=geometry')
     expect(screen.getByRole('link', { name: /锐角里的角度之和/ })).toBeInTheDocument()
+  })
+
+  it('opens the rectangle perimeter lesson from geometry and returns there', async () => {
+    window.history.pushState({}, '', '/grades/4/subjects?subject=geometry')
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('link', { name: /长方形面积增加与周长/ }))
+    expect(await screen.findByRole('heading', { name: '长方形面积增加与周长' })).toBeInTheDocument()
+    expect(screen.getByText('图形与几何 · 四年级')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /两个长条和一个边长为7厘米的小正方形/ })).toBeInTheDocument()
+    expect(screen.getByRole('complementary', { name: '解题过程' })).toHaveTextContent('16 × 2 = 32 厘米')
+    await user.click(screen.getByRole('link', { name: /返回课程/ }))
+    expect(window.location.search).toBe('?subject=geometry')
+    expect(screen.getByRole('link', { name: /长方形面积增加与周长/ })).toBeInTheDocument()
   })
 
   it('opens dashboard, grade, subject and lesson pages', async () => {

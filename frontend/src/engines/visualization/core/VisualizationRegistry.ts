@@ -53,6 +53,11 @@ visualizationRegistry.register({
   supportedRenderer: 'svg',
 })
 visualizationRegistry.register({
+  type: 'ticket-pricing',
+  displayName: '植物园门票价格比较',
+  supportedRenderer: 'svg',
+})
+visualizationRegistry.register({
   type: 'angle-sum-puzzle',
   displayName: '锐角里的角度之和',
   supportedRenderer: 'svg',

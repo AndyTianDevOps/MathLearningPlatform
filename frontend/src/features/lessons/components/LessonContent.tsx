@@ -5,6 +5,7 @@ import { CircularMeetingLesson } from './CircularMeetingLesson'
 import { TwoCitiesMeetingLesson } from './TwoCitiesMeetingLesson'
 import { ReturnMeetingLesson } from './ReturnMeetingLesson'
 import { QuizScoresLesson } from './QuizScoresLesson'
+import { TicketPricingLesson } from './TicketPricingLesson'
 import { AngleSumLesson } from './AngleSumLesson'
 import { SegmentCountingLesson } from './SegmentCountingLesson'
 import { DeductionGridLesson } from './DeductionGridLesson'
@@ -38,6 +39,8 @@ function renderVisualization(visualization: Lesson['visualization']) {
       return <ReturnMeetingLesson key={visualization.id} parameters={visualization.parameters} />
     case 'quiz-scores':
       return <QuizScoresLesson key={visualization.id} parameters={visualization.parameters} />
+    case 'ticket-pricing':
+      return <TicketPricingLesson key={visualization.id} parameters={visualization.parameters} />
     case 'angle-sum-puzzle':
       return <AngleSumLesson key={visualization.id} />
     case 'segment-counting':

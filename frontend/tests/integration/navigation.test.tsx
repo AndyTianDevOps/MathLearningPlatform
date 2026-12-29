@@ -46,6 +46,14 @@ describe('student navigation', () => {
     await user.click(screen.getByRole('link', { name: /返回课程/ }))
     expect(window.location.search).toBe('?subject=geometry')
     expect(screen.getByRole('link', { name: /数一数图形中的线段/ })).toBeInTheDocument()
+    await user.click(screen.getByRole('link', { name: /锐角里的角度之和/ }))
+    expect(await screen.findByRole('heading', { name: '锐角里的角度之和' })).toBeInTheDocument()
+    expect(screen.getByText('图形与几何 · 四年级')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /锐角AOB由五条射线/ })).toBeInTheDocument()
+    expect(screen.getByRole('complementary', { name: '解题过程' })).toHaveTextContent('180° ÷ 5 = 36°')
+    await user.click(screen.getByRole('link', { name: /返回课程/ }))
+    expect(window.location.search).toBe('?subject=geometry')
+    expect(screen.getByRole('link', { name: /锐角里的角度之和/ })).toBeInTheDocument()
   })
 
   it('opens dashboard, grade, subject and lesson pages', async () => {

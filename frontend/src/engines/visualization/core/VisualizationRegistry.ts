@@ -53,6 +53,11 @@ visualizationRegistry.register({
   supportedRenderer: 'svg',
 })
 visualizationRegistry.register({
+  type: 'angle-sum-puzzle',
+  displayName: '锐角里的角度之和',
+  supportedRenderer: 'svg',
+})
+visualizationRegistry.register({
   type: 'segment-counting',
   displayName: '数一数图形中的线段',
   supportedRenderer: 'svg',

@@ -66,6 +66,7 @@ type LessonVisualization =
   | { id: string; type: 'two-cities-meeting'; parameters: TwoCitiesMeetingParameters }
   | { id: string; type: 'return-meeting'; parameters: ReturnMeetingParameters }
   | { id: string; type: 'quiz-scores'; parameters: QuizScoresParameters }
+  | { id: string; type: 'angle-sum-puzzle'; parameters: Record<string, never> }
   | { id: string; type: 'segment-counting'; parameters: { figures: SegmentFigure[] } }
   | { id: string; type: 'deduction-grid'; parameters: DeductionParameters }
 

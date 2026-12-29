@@ -2048,3 +2048,233 @@ p {
     border-left: 0;
   }
 }
+.angle-sum {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.angle-sum-main {
+  min-width: 0;
+  padding: 24px 28px;
+}
+.angle-sum-main .workspace-heading h2 {
+  margin: 5px 0 0;
+  font-size: 19px;
+}
+.angle-sum-stage {
+  margin-top: 18px;
+  padding: 16px;
+  background: #f6faf6;
+  border-radius: 8px;
+  text-align: center;
+}
+.angle-sum-diagram {
+  display: block;
+  width: min(100%, 440px);
+  margin: 0 auto;
+}
+.angle-sector-1 { fill: #e2f1e7; }
+.angle-sector-2 { fill: #dceafa; }
+.angle-sector-3 { fill: #fae9d8; }
+.angle-sector-4 { fill: #f5dfda; }
+.angle-sector {
+  transition: fill 300ms ease, opacity 300ms ease;
+}
+.angle-sector.is-highlighted {
+  fill: #58a58a;
+}
+.angle-sector.is-muted {
+  opacity: 0.3;
+}
+.angle-ray {
+  stroke: #527b6b;
+  stroke-width: 2;
+}
+.angle-origin {
+  fill: #176a5e;
+}
+.angle-sector-label,
+.angle-point-label {
+  fill: #334e43;
+  font-size: 13px;
+  font-weight: 700;
+}
+.angle-sum-stage p,
+.angle-groups p {
+  margin: 8px 0 0;
+  color: #64796e;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.angle-sum-progress {
+  display: grid;
+  gap: 5px;
+  min-height: 68px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: white;
+  border-radius: 6px;
+  color: #52685d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.angle-sum-progress strong {
+  color: #176a5e;
+}
+.angle-sum-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: #72877b;
+  font-size: 11px;
+}
+.angle-sum-controls input {
+  flex: 1;
+  min-width: 0;
+  accent-color: #398771;
+}
+.angle-sum-controls button {
+  color: #398771;
+}
+.angle-sum-step-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.angle-sum-step-controls button {
+  padding: 5px 12px;
+  color: #176a5e;
+  background: white;
+  border: 1px solid #b9d1c1;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.angle-sum-step-controls button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.angle-sum-hint {
+  color: #84958c;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+.angle-groups h3 {
+  margin: 20px 0 10px;
+  color: #334e43;
+  font-size: 15px;
+}
+.angle-groups-table-wrap {
+  overflow-x: auto;
+}
+.angle-groups table {
+  width: 100%;
+  min-width: 450px;
+  border-collapse: collapse;
+  color: #52685d;
+  font-size: 12px;
+  text-align: left;
+}
+.angle-groups th,
+.angle-groups td {
+  padding: 9px 7px;
+  border-bottom: 1px solid #edf1ed;
+}
+.angle-groups th {
+  color: #334e43;
+}
+.angle-groups tr.is-active {
+  background: #e4f2e8;
+}
+.angle-sum-reasoning {
+  padding: 28px 22px;
+  border-left: 1px solid var(--line);
+}
+.angle-sum-reasoning h3 {
+  margin: 8px 0 18px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.angle-sum-reasoning ol {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.angle-sum-reasoning li {
+  background: #f6f8f6;
+  border-radius: 7px;
+}
+.angle-sum-reasoning li.is-active {
+  background: #e4f2e8;
+  box-shadow: inset 3px 0 #398771;
+}
+.angle-sum-reasoning li button {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.angle-sum-reasoning li button:focus-visible {
+  outline: 2px solid #398771;
+  outline-offset: 2px;
+}
+.angle-sum-reasoning li strong {
+  color: #334e43;
+  font-size: 13px;
+}
+.angle-sum-reasoning li span {
+  display: block;
+  margin: 6px 0;
+  color: #64796e;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.angle-sum-reasoning li b {
+  display: block;
+  color: #176a5e;
+  font-size: 13px;
+}
+.angle-sum-answer {
+  margin-top: 14px;
+  padding: 15px;
+  background: #eaf5ee;
+  border-radius: 7px;
+}
+.angle-sum-answer span {
+  display: block;
+  color: #72877b;
+  font-size: 12px;
+}
+.angle-sum-answer strong {
+  display: block;
+  margin-top: 4px;
+  color: #176a5e;
+  font-size: 24px;
+}
+@media (max-width: 900px) {
+  .angle-sum {
+    grid-template-columns: 1fr;
+  }
+  .angle-sum-main {
+    padding: 20px 16px;
+  }
+  .angle-sum-reasoning {
+    padding: 22px 18px;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .angle-sector {
+    transition: none;
+  }
+}

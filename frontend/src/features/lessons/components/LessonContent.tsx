@@ -5,6 +5,7 @@ import { CircularMeetingLesson } from './CircularMeetingLesson'
 import { TwoCitiesMeetingLesson } from './TwoCitiesMeetingLesson'
 import { ReturnMeetingLesson } from './ReturnMeetingLesson'
 import { QuizScoresLesson } from './QuizScoresLesson'
+import { AngleSumLesson } from './AngleSumLesson'
 import { SegmentCountingLesson } from './SegmentCountingLesson'
 import { DeductionGridLesson } from './DeductionGridLesson'
 import { visualizationRegistry } from '@/engines/visualization/core/VisualizationRegistry'
@@ -37,6 +38,8 @@ function renderVisualization(visualization: Lesson['visualization']) {
       return <ReturnMeetingLesson key={visualization.id} parameters={visualization.parameters} />
     case 'quiz-scores':
       return <QuizScoresLesson key={visualization.id} parameters={visualization.parameters} />
+    case 'angle-sum-puzzle':
+      return <AngleSumLesson key={visualization.id} />
     case 'segment-counting':
       return <SegmentCountingLesson key={visualization.id} parameters={visualization.parameters} />
     case 'deduction-grid':

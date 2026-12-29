@@ -2184,6 +2184,150 @@ p {
     border-left: 0;
   }
 }
+.mole-holes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.mole-holes-main {
+  min-width: 0;
+  padding: 24px 28px;
+}
+.mole-holes-main .workspace-heading h2 {
+  margin: 5px 0 0;
+  font-size: 19px;
+}
+.mole-holes-assumption,
+.mole-holes-hint {
+  color: #52685d;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.mole-holes-assumption {
+  padding: 12px;
+  background: #fff6e5;
+  border-radius: 7px;
+}
+.mole-holes-stage {
+  padding: 12px;
+  background: #f6faf6;
+  border-radius: 8px;
+}
+.mole-holes-diagram {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  margin: auto;
+}
+.mole-holes-route {
+  fill: none;
+  stroke: #398771;
+  stroke-width: 3;
+}
+.mole-holes-ground {
+  stroke: #a4baa8;
+  stroke-width: 3;
+}
+.mole-hole {
+  fill: #52685d;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.mole-hole.is-selected {
+  fill: #dd993c;
+}
+.mole-hole-label {
+  fill: #334e43;
+  font-size: 16px;
+  font-weight: 700;
+}
+.mole-holes-stage p {
+  margin: 0;
+  color: #176a5e;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.mole-holes-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.mole-holes-selector button {
+  padding: 7px 10px;
+  color: #334e43;
+  background: white;
+  border: 1px solid #a4baa8;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.mole-holes-selector button[aria-pressed='true'] {
+  color: #fff;
+  background: #176a5e;
+  border-color: #176a5e;
+}
+.mole-holes-reasoning {
+  padding: 28px 22px;
+  border-left: 1px solid var(--line);
+}
+.mole-holes-reasoning h3 {
+  margin: 8px 0 18px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.mole-holes-reasoning ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mole-holes-reasoning li {
+  padding: 12px;
+  background: #f6f8f6;
+  border-radius: 7px;
+}
+.mole-holes-reasoning li span,
+.mole-holes-reasoning li small {
+  display: block;
+  color: #52685d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.mole-holes-reasoning li strong {
+  display: block;
+  margin: 5px 0;
+  color: #176a5e;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.mole-holes-answer {
+  margin: 16px 0 0;
+  color: #176a5e;
+  line-height: 1.7;
+}
+.mole-holes-note {
+  margin: 12px 0 0;
+  color: #52685d;
+  font-size: 12px;
+  line-height: 1.7;
+}
+@media (max-width: 900px) {
+  .mole-holes {
+    grid-template-columns: 1fr;
+  }
+  .mole-holes-main {
+    padding: 20px 16px;
+  }
+  .mole-holes-reasoning {
+    padding: 22px 18px;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}
 .rectangle-perimeter {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;

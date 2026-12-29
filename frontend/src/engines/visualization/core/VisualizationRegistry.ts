@@ -68,6 +68,11 @@ visualizationRegistry.register({
   supportedRenderer: 'svg',
 })
 visualizationRegistry.register({
+  type: 'mole-holes',
+  displayName: '鼹鼠的洞口线路',
+  supportedRenderer: 'svg',
+})
+visualizationRegistry.register({
   type: 'segment-counting',
   displayName: '数一数图形中的线段',
   supportedRenderer: 'svg',

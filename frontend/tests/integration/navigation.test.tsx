@@ -4,6 +4,19 @@ import { describe, expect, it } from 'vitest'
 import { App } from '@/app/App'
 
 describe('student navigation', () => {
+  it('opens the mole hole routes lesson and returns to numbers', async () => {
+    window.history.pushState({}, '', '/grades/4/subjects?subject=numbers')
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('link', { name: /鼹鼠的洞口线路/ }))
+    expect(await screen.findByRole('heading', { name: '鼹鼠的洞口线路' })).toBeInTheDocument()
+    expect(screen.getByText('数与代数 · 四年级')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /8个洞口排成一排/ })).toBeInTheDocument()
+    await user.click(screen.getByRole('link', { name: /返回课程/ }))
+    expect(window.location.search).toBe('?subject=numbers')
+    expect(screen.getByRole('link', { name: /鼹鼠的洞口线路/ })).toBeInTheDocument()
+  })
+
   it('opens the fourth-grade quiz scores lesson', async () => {
     window.history.pushState({}, '', '/grades/4/subjects?subject=numbers')
     const user = userEvent.setup()

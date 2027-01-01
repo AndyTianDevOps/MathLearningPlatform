@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import { SegmentCountingLesson } from '@/features/lessons/components/SegmentCountingLesson'
-import { segmentFigures } from '@/features/lessons/data/segmentFigures'
+import { SegmentCountingLesson } from '@/features/lessons/modules/counting-line-segments/SegmentCountingLesson'
+import { segmentFigures } from '@/features/lessons/modules/counting-line-segments/segmentFigures'
 
 describe('line segment counting lesson', () => {
   it('counts all 10 triangle segments and highlights each one', () => {

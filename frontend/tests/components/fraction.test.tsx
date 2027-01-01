@@ -4,8 +4,15 @@ import { describe, expect, it, vi } from 'vitest'
 import { SvgRenderer } from '@/engines/visualization/renderers/SvgRenderer'
 import { FractionLesson } from '@/features/fractions/components/FractionLesson'
 import { DEFAULT_FRACTION } from '@/features/fractions/data/fractions.data'
+import { FractionView } from '@/features/lessons/modules/fraction-introduction/FractionView'
 
 describe('fraction visualization', () => {
+  it('rejects malformed course configuration before rendering the fraction', () => {
+    const invalidParameters = JSON.parse('{"numerator":1,"denominator":4,"shape":"triangle","showLabels":true,"interactive":true}')
+    render(<FractionView parameters={invalidParameters} />)
+    expect(screen.getByRole('alert')).toHaveTextContent('分数配置无效')
+  })
+
   it('renders actual equal sectors and updates numerator and denominator', async () => {
     const user = userEvent.setup()
     render(<FractionLesson />)

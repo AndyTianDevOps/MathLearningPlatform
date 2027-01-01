@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { RectanglePerimeterLesson } from '@/features/lessons/components/RectanglePerimeterLesson'
+import { RectanglePerimeterLesson } from '@/features/lessons/modules/rectangle-area-perimeter/RectanglePerimeterLesson'
 
 describe('rectangle perimeter lesson', () => {
   it('shows the three added regions and derives the original perimeter', () => {

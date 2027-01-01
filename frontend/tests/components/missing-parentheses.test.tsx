@@ -1,13 +1,11 @@
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { LessonContent } from '@/features/lessons/components/LessonContent'
-import { lessons } from '@/features/lessons/data/lessons'
+import lessonModule from '@/features/lessons/modules/missing-parentheses/lesson'
 
 describe('missing parentheses lesson', () => {
   it('explains the missing three triangles and checks both results', () => {
-    const lesson = lessons.find((item) => item.id === 'missing-parentheses')
-    if (!lesson) throw new Error('漏掉括号课程未注册')
-    render(<LessonContent lesson={lesson} />)
+    render(<LessonContent lesson={lessonModule.lesson} Visualization={lessonModule.Visualization} />)
 
     expect(screen.getByRole('region', { name: '题目内容' })).toHaveTextContent('小了270')
     expect(screen.getByRole('img', { name: /错误结果少了3个▲，也就是270/ })).toBeInTheDocument()

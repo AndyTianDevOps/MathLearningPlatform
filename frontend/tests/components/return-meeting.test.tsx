@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { ReturnMeetingLesson } from '@/features/lessons/components/ReturnMeetingLesson'
+import { ReturnMeetingLesson } from '@/features/lessons/modules/return-meeting-speed/ReturnMeetingLesson'
 
 describe('return meeting lesson', () => {
   afterEach(() => vi.useRealTimers())

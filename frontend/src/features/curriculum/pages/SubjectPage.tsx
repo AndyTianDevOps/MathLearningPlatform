@@ -5,14 +5,14 @@ import { EmptyState } from '@/components/common/EmptyState'
 import { isGrade } from '@/utils/validation.utils'
 import { SubjectGrid } from '../components/SubjectGrid'
 import { subjects } from '../data/subjects'
-import { lessons } from '@/features/lessons/data/lessons'
+import { lessonCatalog } from '@/features/lessons/catalog'
 
 export function SubjectPage() {
   const grade = Number(useParams().grade)
   const [search] = useSearchParams()
   const subject = subjects.find((item) => item.id === search.get('subject'))
   if (!isGrade(grade)) return <EmptyState message="没有找到这个年级。" />
-  const available = lessons.filter(
+  const available = lessonCatalog.filter(
     (lesson) =>
       lesson.grade === grade && (!subject || lesson.subject === subject.id),
   )

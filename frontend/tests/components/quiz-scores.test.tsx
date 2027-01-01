@@ -1,12 +1,10 @@
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { QuizScoresLesson } from '@/features/lessons/components/QuizScoresLesson'
-import { lessons } from '@/features/lessons/data/lessons'
+import { QuizScoresLesson } from '@/features/lessons/modules/quiz-scores/QuizScoresLesson'
+import { lesson } from '@/features/lessons/modules/quiz-scores/lesson'
 
 describe('quiz scores lesson', () => {
   it('calculates and charts the five students’ wrong answers', () => {
-    const lesson = lessons.find((item) => item.id === 'quiz-scores')
-    if (!lesson || lesson.visualization.type !== 'quiz-scores') throw new Error('竞赛课程未注册')
     render(<QuizScoresLesson parameters={lesson.visualization.parameters} />)
 
     expect(screen.getByText('20 × 5 = 100 分')).toBeInTheDocument()

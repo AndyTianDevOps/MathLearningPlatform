@@ -1,7 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { lessons } from '@/features/lessons/data/lessons'
-import { TwoCitiesMeetingLesson } from '@/features/lessons/components/TwoCitiesMeetingLesson'
+import { lesson } from '@/features/lessons/modules/two-cities-meeting/lesson'
+import { defineLesson } from '@/features/lessons/lessonModule'
+import { TwoCitiesMeetingLesson } from '@/features/lessons/modules/two-cities-meeting/TwoCitiesMeetingLesson'
 import { LessonContent } from '@/features/lessons/components/LessonContent'
 
 const parameters = { jiaSpeed: 56, yiSpeed: 48, midpointOffset: 16 }
@@ -64,28 +65,24 @@ describe('two cities meeting lesson', () => {
   })
 
   it('renders a new lesson using its content and template parameters', () => {
-    const original = lessons.find((item) => item.visualization.type === 'two-cities-meeting')
-    if (!original || original.visualization.type !== 'two-cities-meeting') {
-      throw new Error('两城相遇课程未注册')
-    }
-    render(<LessonContent lesson={{
-      ...original,
+    const newLesson = {
+      ...lesson,
       problem: '另一道两城相遇题',
       explanationTitle: '另一道题的思路',
       visualization: {
-        ...original.visualization,
+        ...lesson.visualization,
         parameters: { jiaSpeed: 60, yiSpeed: 40, midpointOffset: 10 },
       },
-    }} />)
+    }
+    const { Visualization } = defineLesson(newLesson, TwoCitiesMeetingLesson)
+    render(<LessonContent lesson={newLesson} Visualization={Visualization} />)
     expect(screen.getByText('另一道两城相遇题')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: '另一道题的思路' })).toBeInTheDocument()
     expect(screen.getByText('20 ÷ (60 − 40) = 1 小时')).toBeInTheDocument()
   })
 
   it('registers the problem as its own lesson with the requested statement', () => {
-    const lesson = lessons.find((item) => item.id === 'two-cities-meeting')
-
-    expect(lesson).toBeDefined()
+    expect(lesson.id).toBe('two-cities-meeting')
     expect(lesson?.visualization.type).toBe('two-cities-meeting')
     expect(lesson?.explanation).toContain('416千米')
   })

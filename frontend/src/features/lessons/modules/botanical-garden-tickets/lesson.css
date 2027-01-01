@@ -1,0 +1,137 @@
+
+.ticket-pricing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.ticket-pricing-main {
+  min-width: 0;
+  padding: 24px 28px;
+}
+.ticket-pricing-main .workspace-heading h2 {
+  margin: 5px 0 0;
+  font-size: 19px;
+}
+.ticket-pricing-intro {
+  color: #64796e;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.ticket-prices h3 {
+  margin: 20px 0 10px;
+  color: #334e43;
+  font-size: 14px;
+}
+.ticket-prices-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.ticket-prices-list > div {
+  padding: 14px;
+  background: #f6faf6;
+  border: 1px solid #dce8df;
+  border-radius: 7px;
+}
+.ticket-prices-list dt {
+  color: #52685d;
+  font-size: 13px;
+}
+.ticket-prices-list dd {
+  margin: 6px 0 0;
+  color: #176a5e;
+  font-size: 13px;
+}
+.ticket-prices-list strong {
+  font-size: 22px;
+}
+.ticket-prices-list small {
+  display: block;
+  margin-top: 4px;
+  color: #52685d;
+  font-size: 12px;
+}
+.ticket-pricing-table-wrap {
+  overflow-x: auto;
+}
+.ticket-pricing-table {
+  width: 100%;
+  min-width: 420px;
+  margin-top: 16px;
+  border-collapse: collapse;
+  color: #52685d;
+  font-size: 13px;
+  text-align: left;
+}
+.ticket-pricing-table th,
+.ticket-pricing-table td {
+  padding: 11px 8px;
+  border-bottom: 1px solid #edf1ed;
+}
+.ticket-pricing-table th {
+  color: #334e43;
+}
+.ticket-pricing-answer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding: 14px 16px;
+  color: #176a5e;
+  background: #f0f7f2;
+  border-radius: 7px;
+}
+.ticket-pricing-answer strong {
+  font-size: 20px;
+}
+.ticket-pricing-reasoning {
+  padding: 28px 22px;
+  border-left: 1px solid var(--line);
+}
+.ticket-pricing-reasoning h3 {
+  margin: 8px 0 18px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.ticket-pricing-reasoning ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ticket-pricing-reasoning li {
+  padding: 12px;
+  background: #f6f8f6;
+  border-radius: 7px;
+}
+.ticket-pricing-reasoning span,
+.ticket-pricing-reasoning small {
+  display: block;
+  color: #72877b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.ticket-pricing-reasoning strong {
+  display: block;
+  margin: 5px 0;
+  color: #176a5e;
+  font-size: 14px;
+}
+@media (max-width: 900px) {
+  .ticket-pricing {
+    grid-template-columns: 1fr;
+  }
+  .ticket-pricing-main {
+    padding: 20px 16px;
+  }
+  .ticket-pricing-reasoning {
+    padding: 22px 18px;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}

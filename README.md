@@ -29,8 +29,8 @@ npm run preview       # 本地预览生产构建
 ## 结构与范围
 
 - `frontend/src/app`：路由、主题和提供者；`components`：共享界面。
-- `frontend/src/features`：仪表盘、课程和分数功能；课程内容由数据配置驱动。
+- `frontend/src/features`：仪表盘、课程和分数功能；课程按模块组织，进入课程时按需加载。
 - `frontend/src/engines`：可视化、动画、交互和独立数学逻辑；`services`：模拟数据和未来 API 接口。
 - `frontend/tests`：数学、引擎、组件和导航测试；`docs`：产品与架构说明。
 
-当前只有一节代表性分数课程；其他年级及领域显示课程准备中。Canvas 是用于未来扩展的绘制基础，不提供其他数学引擎。进度不持久化，API 尚未连接服务端。
+未提供课程的年级及领域显示课程准备中。Canvas 是用于未来扩展的绘制基础。进度不持久化，API 尚未连接服务端。

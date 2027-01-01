@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { DeductionGridLesson } from '@/features/lessons/components/DeductionGridLesson'
-import { sportsDeduction } from '@/features/lessons/data/sportsDeduction'
+import { DeductionGridLesson } from '@/features/lessons/modules/sports-logic-deduction/DeductionGridLesson'
+import { sportsDeduction } from '@/features/lessons/modules/sports-logic-deduction/sportsDeduction'
 
 describe('sports logic deduction', () => {
   it('reveals justified exclusions, age order and final assignments step by step', () => {

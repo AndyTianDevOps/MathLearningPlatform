@@ -12,20 +12,28 @@ import { LessonNavigation } from '../components/LessonNavigation'
 export function LessonPage() {
   const { lessonId = '' } = useParams()
   const {
-    data: lesson,
+    data: lessonModule,
     isPending,
     isError,
+    refetch,
   } = useQuery({
-    queryKey: ['lesson', lessonId],
-    queryFn: () => mockLessonService.getById(lessonId),
+    queryKey: ['lesson-module', lessonId],
+    queryFn: async () => (await mockLessonService.getModuleById(lessonId)) ?? null,
   })
   if (isPending) return <LoadingState />
-  if (isError || !lesson) return <EmptyState message="没有找到这节课。" />
+  if (isError) return (
+    <div className="empty-state" role="alert">
+      <p>课程加载失败，请检查网络后重试。</p>
+      <button type="button" onClick={() => void refetch()}>重试</button>
+    </div>
+  )
+  if (!lessonModule) return <EmptyState message="没有找到这节课。" />
+  const { lesson, Visualization } = lessonModule
   return (
     <PageContainer>
       <Breadcrumbs current={lesson.title} />
       <LessonHeader lesson={lesson} />
-      <LessonContent lesson={lesson} />
+      <LessonContent lesson={lesson} Visualization={Visualization} />
       <LessonNavigation grade={lesson.grade} subject={lesson.subject} />
     </PageContainer>
   )

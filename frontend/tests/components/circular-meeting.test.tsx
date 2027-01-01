@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import { CircularMeetingLesson } from '@/features/lessons/components/CircularMeetingLesson'
+import { CircularMeetingLesson } from '@/features/lessons/modules/circular-path-meeting/CircularMeetingLesson'
 
 const parameters = {
   firstName: '母亲', firstMarker: '妈', firstSpeed: 63,

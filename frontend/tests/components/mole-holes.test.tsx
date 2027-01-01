@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { MoleHolesLesson } from '@/features/lessons/components/MoleHolesLesson'
+import { MoleHolesLesson } from '@/features/lessons/modules/mole-hole-routes/MoleHolesLesson'
 
 describe('mole hole routes lesson', () => {
   it('counts each undirected connection once and explains the answer', async () => {

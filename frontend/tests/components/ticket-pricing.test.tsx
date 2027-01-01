@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { TicketPricingLesson } from '@/features/lessons/components/TicketPricingLesson'
-import { lessons } from '@/features/lessons/data/lessons'
+import { TicketPricingLesson } from '@/features/lessons/modules/botanical-garden-tickets/TicketPricingLesson'
+import { lesson } from '@/features/lessons/modules/botanical-garden-tickets/lesson'
 
 describe('ticket pricing lesson', () => {
   it('shows each ticket price and the group minimum from the lesson parameters', () => {
@@ -26,8 +26,6 @@ describe('ticket pricing lesson', () => {
   })
 
   it('uses the group fare for the teachers and the minimum students, then prices the rest as students', () => {
-    const lesson = lessons.find((item) => item.id === 'botanical-garden-tickets')
-    if (!lesson || lesson.visualization.type !== 'ticket-pricing') throw new Error('植物园门票课程未注册')
     render(<TicketPricingLesson parameters={lesson.visualization.parameters} />)
 
     expect(screen.getByText((_, element) =>

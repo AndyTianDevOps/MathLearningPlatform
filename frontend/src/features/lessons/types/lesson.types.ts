@@ -76,6 +76,7 @@ type LessonVisualization =
   | { id: string; type: 'return-meeting'; parameters: ReturnMeetingParameters }
   | { id: string; type: 'quiz-scores'; parameters: QuizScoresParameters }
   | { id: string; type: 'ticket-pricing'; parameters: TicketPricingParameters }
+  | { id: string; type: 'missing-parentheses'; parameters: Record<string, never> }
   | { id: string; type: 'angle-sum-puzzle'; parameters: Record<string, never> }
   | { id: string; type: 'rectangle-perimeter'; parameters: Record<string, never> }
   | { id: string; type: 'mole-holes'; parameters: Record<string, never> }

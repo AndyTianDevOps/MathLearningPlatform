@@ -4,6 +4,19 @@ import { describe, expect, it } from 'vitest'
 import { App } from '@/app/App'
 
 describe('student navigation', () => {
+  it('opens the missing parentheses lesson from fourth-grade numbers and returns', async () => {
+    window.history.pushState({}, '', '/grades/4/subjects?subject=numbers')
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('link', { name: /漏掉括号的计算/ }))
+    expect(await screen.findByRole('heading', { name: '漏掉括号的计算' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /错误结果少了3个▲/ })).toBeInTheDocument()
+    expect(screen.getByRole('complementary', { name: '解题过程' })).toHaveTextContent('（90 + 25）× 4 = 460')
+    await user.click(screen.getByRole('link', { name: /返回课程/ }))
+    expect(window.location.search).toBe('?subject=numbers')
+    expect(screen.getByRole('link', { name: /漏掉括号的计算/ })).toBeInTheDocument()
+  })
+
   it('opens the mole hole routes lesson and returns to numbers', async () => {
     window.history.pushState({}, '', '/grades/4/subjects?subject=numbers')
     const user = userEvent.setup()

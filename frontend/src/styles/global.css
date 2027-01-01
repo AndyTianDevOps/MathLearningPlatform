@@ -2043,6 +2043,128 @@ p {
   border: 1px solid var(--line);
   border-radius: 8px;
 }
+.missing-parentheses {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.missing-parentheses-main {
+  min-width: 0;
+  padding: 24px 28px;
+}
+.missing-parentheses-main .workspace-heading h2 {
+  margin: 5px 0 0;
+  font-size: 19px;
+}
+.missing-parentheses-diagram {
+  margin-top: 20px;
+  padding: 12px;
+  background: #f6faf6;
+  border-radius: 8px;
+}
+.missing-parentheses-diagram svg {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+}
+.missing-parentheses-diagram p,
+.missing-parentheses-comparison p {
+  color: #52685d;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.missing-parentheses-diagram p {
+  margin: 0;
+}
+.missing-parentheses-label {
+  fill: #334e43;
+  font-size: 15px;
+  font-weight: 600;
+}
+.missing-parentheses-triangle {
+  fill: #cce9df;
+  stroke: white;
+  stroke-width: 2;
+}
+.missing-parentheses-twenty-five {
+  fill: #f9ddb0;
+  stroke: white;
+  stroke-width: 2;
+}
+.missing-parentheses-missing {
+  fill: #fff7f2;
+  stroke: #d78a65;
+  stroke-dasharray: 5 4;
+  stroke-width: 2;
+}
+.missing-parentheses-block-label,
+.missing-parentheses-small-label {
+  fill: #244b3e;
+  font-weight: 700;
+}
+.missing-parentheses-block-label { font-size: 18px; }
+.missing-parentheses-small-label { font-size: 12px; }
+.missing-parentheses-bracket {
+  fill: none;
+  stroke: #c66c48;
+  stroke-width: 2;
+}
+.missing-parentheses-difference {
+  fill: #a64e2e;
+  font-size: 16px;
+  font-weight: 700;
+}
+.missing-parentheses-reasoning {
+  padding: 28px 22px;
+  border-left: 1px solid var(--line);
+}
+.missing-parentheses-reasoning h3 {
+  margin: 8px 0 18px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.missing-parentheses-reasoning ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.missing-parentheses-reasoning li {
+  padding: 12px;
+  background: #f6f8f6;
+  border-radius: 7px;
+}
+.missing-parentheses-reasoning li span,
+.missing-parentheses-reasoning li small {
+  display: block;
+  color: #52685d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.missing-parentheses-reasoning li strong {
+  display: block;
+  margin: 5px 0;
+  color: #176a5e;
+  font-size: 14px;
+}
+.missing-parentheses-answer {
+  color: #176a5e;
+  line-height: 1.7;
+}
+@media (max-width: 900px) {
+  .missing-parentheses { grid-template-columns: 1fr; }
+  .missing-parentheses-main { padding: 20px 16px; }
+  .missing-parentheses-reasoning {
+    padding: 22px 18px;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}
 .ticket-pricing-main {
   min-width: 0;
   padding: 24px 28px;

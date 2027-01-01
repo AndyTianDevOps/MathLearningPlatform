@@ -6,6 +6,7 @@ import { TwoCitiesMeetingLesson } from './TwoCitiesMeetingLesson'
 import { ReturnMeetingLesson } from './ReturnMeetingLesson'
 import { QuizScoresLesson } from './QuizScoresLesson'
 import { TicketPricingLesson } from './TicketPricingLesson'
+import { MissingParenthesesLesson } from './MissingParenthesesLesson'
 import { AngleSumLesson } from './AngleSumLesson'
 import { RectanglePerimeterLesson } from './RectanglePerimeterLesson'
 import { MoleHolesLesson } from './MoleHolesLesson'
@@ -43,6 +44,8 @@ function renderVisualization(visualization: Lesson['visualization']) {
       return <QuizScoresLesson key={visualization.id} parameters={visualization.parameters} />
     case 'ticket-pricing':
       return <TicketPricingLesson key={visualization.id} parameters={visualization.parameters} />
+    case 'missing-parentheses':
+      return <MissingParenthesesLesson key={visualization.id} />
     case 'angle-sum-puzzle':
       return <AngleSumLesson key={visualization.id} />
     case 'rectangle-perimeter':

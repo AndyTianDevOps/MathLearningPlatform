@@ -58,6 +58,11 @@ visualizationRegistry.register({
   supportedRenderer: 'svg',
 })
 visualizationRegistry.register({
+  type: 'missing-parentheses',
+  displayName: '漏掉括号的计算',
+  supportedRenderer: 'svg',
+})
+visualizationRegistry.register({
   type: 'angle-sum-puzzle',
   displayName: '锐角里的角度之和',
   supportedRenderer: 'svg',
